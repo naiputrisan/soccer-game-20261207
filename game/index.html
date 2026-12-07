@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockside Strikers — 5-a-side arcade soccer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #0b1220;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #e2e8f0;
+  }
+  body {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; padding: 18px 12px 22px;
+  }
+  h1 {
+    margin: 0; font-size: 22px; letter-spacing: 0.04em;
+    color: #fde047; text-transform: uppercase;
+  }
+  h1 span { color: #2dd4bf; }
+  p.sub { margin: 0; font-size: 13px; color: #94a3b8; }
+  .frame {
+    border: 3px solid #334155; border-radius: 14px;
+    overflow: hidden; line-height: 0;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    max-width: min(96vw, 980px);
+  }
+  canvas {
+    display: block; width: 100%; height: auto;
+    background: #1e293b; cursor: crosshair;
+    outline: none;
+  }
+  .keys {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    justify-content: center; font-size: 12.5px; color: #94a3b8;
+    max-width: 960px;
+  }
+  .keys b { color: #e2e8f0; }
+  footer { font-size: 11.5px; color: #64748b; }
+</style>
+</head>
+<body>
+  <h1>Dockside <span>Strikers</span></h1>
+  <p class="sub">5-a-side arcade soccer under the harbour lights — Harbor Foxes vs Ember Rovers, 2-minute match.</p>
+  <div class="frame">
+    <canvas id="game" width="960" height="600" tabindex="0"
+      aria-label="Dockside Strikers soccer game. Use arrow keys or WASD to move, hold space to shoot, click to pass."></canvas>
+  </div>
+  <div class="keys">
+    <span><b>WASD / Arrows</b> move</span>
+    <span><b>Shift</b> sprint</span>
+    <span><b>Space</b> hold &amp; release to shoot</span>
+    <span><b>Click</b> pass / switch player</span>
+    <span><b>Tab</b> switch player</span>
+    <span><b>P</b> pause</span>
+    <span><b>M</b> mute</span>
+    <span><b>R</b> play again</span>
+  </div>
+  <footer>An original game built for make.fun&rsquo;s &ldquo;Make the best soccer game&rdquo; bounty. No network requests, no libraries — just this page. Click the pitch first so it has keyboard focus.</footer>
+  <noscript><p style="color:#f87171">Dockside Strikers needs JavaScript to play.</p></noscript>
+  <script src="game.js"></script>
+</body>
+</html>
